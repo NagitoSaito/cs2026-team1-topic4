@@ -19,5 +19,5 @@ matching = pd.merge(
     how="inner"
 )
 
-matching.to_csv("gdp_happiness_merged.csv.csv", index=False)
+matching.to_csv("gdp_happiness_merged.csv", index=False)
 print(f"{len(matching)} data successfully saved as gdp_happiness_merged.csv")
