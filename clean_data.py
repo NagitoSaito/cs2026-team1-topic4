@@ -13,8 +13,8 @@ print("\nHappiness missing values:")
 print(happiness.isna().sum())
 
 matching = pd.merge(
-    gdp[["Entity", "Year"]],
-    happiness[["Entity", "Year"]],
+    gdp,
+    happiness,
     on=["Entity", "Year"],
     how="inner"
 )
