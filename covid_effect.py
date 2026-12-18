@@ -136,7 +136,7 @@ def save_plot(fig, output_path):
 
 def highlight_covid_period(ax):
     """
-    Highlight the period 2019-2020 in red.
+    Highlight the period 2019.5-2020.5 in red.
     """
 
     ax.axvspan(
@@ -144,7 +144,7 @@ def highlight_covid_period(ax):
         COVID_END,
         color="red",
         alpha=0.15,
-        label="COVID-19 period (2019-2020)"
+        label="COVID-19 period (2020)"
     )
 
 
