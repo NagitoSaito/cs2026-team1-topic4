@@ -462,3 +462,153 @@ def plot_gdp_vs_happiness(
         output_path = f"covid_output/gdp_vs_happiness_{year}.png"
 
     save_plot(fig, output_path)
+
+
+# ============================================================
+# 6. Calculate Percentage Change: GDP and Happiness
+# ============================================================
+
+def calculate_world_gdp_change(df):
+    data = prepare_data(df)
+
+    yearly_gdp = data[
+        data["Year"].isin([2019, 2020])
+    ].groupby("Year")[GDP_COL].mean()
+
+    if 2019 not in yearly_gdp or 2020 not in yearly_gdp:
+        print("Insufficient GDP data for 2019 or 2020.")
+        return
+
+    gdp_2019 = yearly_gdp[2019]
+    gdp_2020 = yearly_gdp[2020]
+
+    if pd.isna(gdp_2019) or pd.isna(gdp_2020) or gdp_2019 == 0:
+        print("Invalid GDP data.")
+        return
+
+    change = ((gdp_2020 - gdp_2019) / gdp_2019) * 100
+
+    print(
+        f"World GDP per capita changed by {change:.2f}% "
+        f"from 2019 to 2020."
+    )
+
+
+def calculate_continent_gdp_change(df):
+    data = prepare_data(df)
+
+    yearly_gdp = (
+        data[data["Year"].isin([2019, 2020])]
+        .groupby([REGION_COL, "Year"])[GDP_COL]
+        .mean()
+        .unstack()
+    )
+
+    for continent, row in yearly_gdp.iterrows():
+
+        if 2019 not in row.index or 2020 not in row.index:
+            continue
+
+        gdp_2019 = row[2019]
+        gdp_2020 = row[2020]
+
+        if pd.isna(gdp_2019) or pd.isna(gdp_2020) or gdp_2019 == 0:
+            continue
+
+        change = ((gdp_2020 - gdp_2019) / gdp_2019) * 100
+
+        print(
+            f"{continent} GDP per capita changed by "
+            f"{change:.2f}% from 2019 to 2020."
+        )
+
+
+def calculate_world_happiness_change(df):
+    data = prepare_data(df)
+
+    yearly_happiness = data[
+        data["Year"].isin([2019, 2020])
+    ].groupby("Year")[HAPPINESS_COL].mean()
+
+    if 2019 not in yearly_happiness or 2020 not in yearly_happiness:
+        print("Insufficient happiness data for 2019 or 2020.")
+        return
+
+    happiness_2019 = yearly_happiness[2019]
+    happiness_2020 = yearly_happiness[2020]
+
+    if (
+        pd.isna(happiness_2019)
+        or pd.isna(happiness_2020)
+        or happiness_2019 == 0
+    ):
+        print("Invalid happiness data.")
+        return
+
+    change = (
+        (happiness_2020 - happiness_2019)
+        / happiness_2019
+    ) * 100
+
+    print(
+        f"World happiness changed by {change:.2f}% "
+        f"from 2019 to 2020."
+    )
+
+
+def calculate_continent_happiness_change(df):
+    data = prepare_data(df)
+
+    yearly_happiness = (
+        data[data["Year"].isin([2019, 2020])]
+        .groupby([REGION_COL, "Year"])[HAPPINESS_COL]
+        .mean()
+        .unstack()
+    )
+
+    for continent, row in yearly_happiness.iterrows():
+
+        if 2019 not in row.index or 2020 not in row.index:
+            continue
+
+        happiness_2019 = row[2019]
+        happiness_2020 = row[2020]
+
+        if (
+            pd.isna(happiness_2019)
+            or pd.isna(happiness_2020)
+            or happiness_2019 == 0
+        ):
+            continue
+
+        change = (
+            (happiness_2020 - happiness_2019)
+            / happiness_2019
+        ) * 100
+
+        print(
+            f"{continent} happiness changed by "
+            f"{change:.2f}% from 2019 to 2020."
+        )
+
+
+def report_stat(df):
+    print("\n" + "=" * 60)
+    print("COVID-19 IMPACT STATISTICAL REPORT (2019-2020)")
+    print("=" * 60)
+
+    print("\n[1] Worldwide GDP Change")
+    calculate_world_gdp_change(df)
+
+    print("\n[2] GDP Change by Continent")
+    calculate_continent_gdp_change(df)
+
+    print("\n[3] Worldwide Happiness Change")
+    calculate_world_happiness_change(df)
+
+    print("\n[4] Happiness Change by Continent")
+    calculate_continent_happiness_change(df)
+
+    print("\n" + "=" * 60)
+    print("END OF STATISTICAL REPORT")
+    print("=" * 60)
