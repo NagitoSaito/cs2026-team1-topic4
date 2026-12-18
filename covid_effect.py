@@ -32,8 +32,8 @@ import matplotlib.pyplot as plt
 YEAR_START = 2015
 YEAR_END = 2025
 
-COVID_START = 2019
-COVID_END = 2020
+COVID_START = 2019.5
+COVID_END = 2020.5
 
 HAPPINESS_COL = "Self-reported life satisfaction"
 GDP_COL = "GDP per capita"
