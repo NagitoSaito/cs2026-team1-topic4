@@ -20,5 +20,10 @@ matching = pd.merge(
     suffixes=("_GDP", "_Happiness")
 )
 
-matching.to_csv("matching_country_years.csv", index=False)
-print(f"{len(matching)} data successfully saved as gdp_happiness_merged.csv")
+bycountry = matching[matching["World region according to OWID"].notna()].copy()
+byincome = matching[matching["World region according to OWID"].isna()].copy()
+
+bycountry.to_csv("merge_countries_mh.csv", index=False)
+byincome.to_csv("merge_income_mh.csv", index=False)
+print(f"{len(bycountry)} data successfully saved as merge_countries_mh.csv")
+print(f"{len(byincome)} data successfully saved as merge_income_mh.csv")
