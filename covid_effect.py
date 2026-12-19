@@ -23,7 +23,7 @@ Install dependencies:
 import os
 import pandas as pd
 import matplotlib.pyplot as plt
-
+from scipy.stats import spearmanr
 
 # ============================================================
 # Configuration
@@ -384,12 +384,7 @@ def plot_continent_gdp(
 # 5. GDP vs Happiness Scatter Plot
 # ============================================================
 
-def plot_gdp_vs_happiness(
-    df,
-    year,
-    output_path=None
-):
-
+def plot_gdp_vs_happiness(df, year, output_path=None):
     data = prepare_data(df)
 
     if year < YEAR_START or year > YEAR_END:
@@ -397,7 +392,7 @@ def plot_gdp_vs_happiness(
             f"Year must be between {YEAR_START} and {YEAR_END}."
         )
 
-    # Filter data for the selected year
+    # Filter data for selected year
     year_data = data[
         data["Year"] == year
     ].dropna(
@@ -409,9 +404,15 @@ def plot_gdp_vs_happiness(
             f"No valid observations available for {year}."
         )
 
+    # Calculate Spearman correlation
+    correlation, p_value = spearmanr(
+        year_data[HAPPINESS_COL],
+        year_data[GDP_COL]
+    )
+
+    # Create scatter plot
     fig, ax = plt.subplots(figsize=(12, 8))
 
-    # Plot each continent separately
     for region in sorted(year_data[REGION_COL].unique()):
 
         region_data = year_data[
@@ -458,8 +459,32 @@ def plot_gdp_vs_happiness(
         loc="best"
     )
 
+    # Add Spearman correlation below the graph
+    if pd.isna(correlation):
+        correlation_text = (
+            f"Spearman correlation ({year}): Undefined"
+        )
+    else:
+        correlation_text = (
+            f"Spearman correlation ({year}): "
+            f"ρ = {correlation:.3f}"
+        )
+
+    fig.text(
+        0.5,
+        0.01,
+        correlation_text,
+        ha="center",
+        fontsize=12,
+        fontweight="bold"
+    )
+
+    # Leave space below the graph for correlation label
+    fig.tight_layout(rect=[0, 0.05, 1, 1])
+
+    # Default output filename
     if output_path is None:
-        output_path = f"covid_output/gdp_vs_happiness_{year}.png"
+        output_path = f"output/gdp_vs_happiness_{year}.png"
 
     save_plot(fig, output_path)
 
