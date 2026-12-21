@@ -51,3 +51,24 @@ return None
 add label below graph showing spearman correlation calculated in that specific year from input
 
 
+Xu Shubang:
+
+AI (ChatGPT) was used to assist with Python code generation, debugging, data visualization and documentation.
+I evaluated different analytical approaches and interpreted the results.
+
+Prompt summaries:
+
+- Use linear regression to calculate the trends of GDP per capita and life satisfaction for each country, and calculate the percentage of countries experiencing GDP growth but declining life satisfaction.
+
+- Create a scatter plot showing the relationship between GDP per capita trends and life satisfaction trends, highlighting the target countries with a different color. Use an asinh scale for the x-axis.
+
+- Create a bar chart comparing the percentage of countries experiencing economic slowdown among three groups:
+1. All countries with GDP growth
+2. Countries with GDP growth and increasing life satisfaction
+3. Countries with GDP growth and decreasing life satisfaction
+
+- Organize the analysis into three functions in a single Python file and provide a brief description of their inputs, outputs and return values.
+
+AI mistake and correction:
+
+ChatGPT initially generated code that included only countries with positive GDP per capita growth in the reference group. After reviewing the classification criteria, I revised the code to include all countries with valid GDP per capita growth rate data.
