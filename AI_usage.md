@@ -3,7 +3,7 @@ Puntika:
 AI (ChatGPT) is used to write code plotting graph and make a short label for what it did
 All code is reviewed and adjusted manually
 
-History of uage can be trace here: https://chatgpt.com/share/6b2495a0-fc28-83ec-8b9b-fe76bed5b6e5
+History of uage can be trace here: https://chatgpt.com/share/6b288a86-359c-83ec-a181-ce1f56428e89
 
 Prompt: 
 
@@ -40,5 +40,14 @@ Write functions that can do as follows: (define functions and put them in same .
 def plot_world_happiness (dataframe):
 plot a graph of {  } and save as png
 return None
+
+- write a function to
+1. calculate percentage of world GPD fall from 2019 to 2020, take input as a data frame, print the number (for ex. world GDP from 2019 to 2020 fall by x%)
+2. repeat 1) but group by continents
+3. repeat 1) by use happiness instead of GDP
+4. repeat 3) but group by continents
+
+- In function plot_gdp_vs_happiness()
+add label below graph showing spearman correlation calculated in that specific year from input
 
 
