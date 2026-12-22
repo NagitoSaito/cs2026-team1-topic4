@@ -1,6 +1,7 @@
 import pandas as pd
 import numpy as np
 import matplotlib.pyplot as plt
+from pathlib import Path
 
 def calculate_percentage(df):
     df = df.dropna(subset=["World region according to OWID"])
@@ -162,9 +163,11 @@ def plot_economic_slowdown(df, trends):
     ax.set_ylim(0, 80)
 
     ax.grid(axis="y", linestyle="--", alpha=0.3)
+    output_dir = Path("output/q2")
+    output_dir.mkdir(parents = True, exist_ok = True)
 
     plt.tight_layout()
-    plt.savefig("Q2_economic_slowdown.png", dpi=300)
+    plt.savefig(f"{output_dir}/Q2_economic_slowdown.png", dpi=300)
     plt.show()
 
 # %%
