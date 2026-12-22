@@ -54,8 +54,8 @@ The notebook displays the charts and statistics. It also saves the following fig
 | Analysis | Saved figures |
 | --- | --- |
 | Q1 | `output/q1/Q1_boxplot.png` |
-| Q2 | `Q2_quadrants.png`, `Q2_economic_slowdown.png` |
-| Q3 | `covid_output/` (time series), `output/` (scatter plots for 2019, 2020 and 2021) |
+| Q2 | `output/q2/Q2_economic_slowdown.png`, `Q2_quadrants.png` (saved in the repository root) |
+| Q3 | `output/q3/` (time series and scatter plots for 2019, 2020 and 2021) |
 
 ## Analysis Modules
 
@@ -78,7 +78,7 @@ The tables list the functions called by the notebook. Plotting functions save PN
 | `plot_quadrants()` | Country trends | Four quadrants showing the directions of both trends |
 | `plot_economic_slowdown()` | Country data, trends | Percentage of countries with slowing GDP per capita growth in each comparison group |
 
-### Q3 · [covid_effect.py](covid_effect.py)
+### Q3 · [q3_analysis.py](q3_analysis.py)
 
 | Function | Input | Output |
 | --- | --- | --- |
