@@ -235,7 +235,10 @@ def plot_quadrants(trends):
             color="#BF4411", weight="bold")
 
     fig.tight_layout()
-    plt.savefig("Q2_quadrants.png", dpi=200)
+    output_dir = Path("output/q2")
+    output_dir.mkdir(parents = True, exist_ok = True)
+    
+    plt.savefig(f"{output_dir}/Q2_quadrants.png", dpi=200)
     plt.show()
 
 # %%
