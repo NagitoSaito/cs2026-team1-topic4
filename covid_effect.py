@@ -172,7 +172,7 @@ def format_year_axis(ax):
 
 def plot_world_happiness(
     df,
-    output_path="covid_output/world_happiness.png"
+    output_path="output/q3/world_happiness.png"
 ):
     data = prepare_data(df)
 
@@ -218,7 +218,7 @@ def plot_world_happiness(
 
 def plot_world_gdp(
     df,
-    output_path="covid_output/world_gdp.png"
+    output_path="output/q3/world_gdp.png"
 ):
     data = prepare_data(df)
 
@@ -264,7 +264,7 @@ def plot_world_gdp(
 
 def plot_continent_happiness(
     df,
-    output_path="covid_output/continent_happiness.png"
+    output_path="output/q3/continent_happiness.png"
 ):
     data = prepare_data(df)
 
@@ -325,7 +325,7 @@ def plot_continent_happiness(
 
 def plot_continent_gdp(
     df,
-    output_path="covid_output/continent_gdp.png"
+    output_path="output/q3/continent_gdp.png"
 ):
     data = prepare_data(df)
 
