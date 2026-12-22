@@ -5,6 +5,8 @@ Life satisfaction in year T is a 3-year survey average (T-2 to T), so GDP per ca
 is averaged over the same years using the raw GDP file.
 """
 
+import os
+
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -50,7 +52,7 @@ def spearman_gdp_life(data):
     return data["gdp_3yr_avg"].corr(data["life_satisfaction"], method="spearman")
 
 
-def plot_boxplot(data, summary, years, output_path="Q1_boxplot.png"):
+def plot_boxplot(data, summary, years, output_path="output/q1/Q1_boxplot.png"):
     """Box plot of life satisfaction by GDP group; saves a PNG and shows the figure."""
     box_data = [data.loc[data["gdp_group"] == g, "life_satisfaction"] for g in GROUP_NAMES]
     tick_labels = [
@@ -68,5 +70,6 @@ def plot_boxplot(data, summary, years, output_path="Q1_boxplot.png"):
     ax.set_title(f"Median life satisfaction rises from {low:.1f} to {high:.1f} across GDP groups ({years[-1]})")
     ax.grid(axis="y", alpha=0.3)
     fig.tight_layout()
+    os.makedirs(os.path.dirname(output_path) or ".", exist_ok=True)  # create output/q1/ if needed
     fig.savefig(output_path, dpi=200)
     plt.show()

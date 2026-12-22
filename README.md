@@ -53,7 +53,7 @@ The notebook displays the charts and statistics. It also saves the following fig
 
 | Analysis | Saved figures |
 | --- | --- |
-| Q1 | `Q1_boxplot.png` |
+| Q1 | `output/q1/Q1_boxplot.png` |
 | Q2 | `Q2_quadrants.png`, `Q2_economic_slowdown.png` |
 | Q3 | `covid_output/` (time series), `output/` (scatter plots for 2019, 2020 and 2021) |
 
