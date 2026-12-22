@@ -484,7 +484,7 @@ def plot_gdp_vs_happiness(df, year, output_path=None):
 
     # Default output filename
     if output_path is None:
-        output_path = f"output/gdp_vs_happiness_{year}.png"
+        output_path = f"output/q3/gdp_vs_happiness_{year}.png"
 
     save_plot(fig, output_path)
 
