@@ -42,10 +42,10 @@ The 2025 life satisfaction score covers surveys from 2023 to 2025. Q1 averages G
    git clone https://github.com/NagitoSaito/cs2026-team1-topic4.git
    cd cs2026-team1-topic4
    python -m pip install jupyterlab pandas numpy "matplotlib>=3.9" scipy
-   python -m jupyterlab draft_notebook.ipynb
+   python -m jupyterlab notebook.ipynb
    ```
 
-2. In [draft_notebook.ipynb](draft_notebook.ipynb), select the Python kernel for the environment used above.
+2. In [notebook.ipynb](notebook.ipynb), select the Python kernel for the environment used above.
 
 3. Choose **Kernel → Restart Kernel and Run All Cells**. The first code cell runs `%run clean_data.py` automatically. Keep the repository root as the working directory so that relative paths resolve correctly.
 

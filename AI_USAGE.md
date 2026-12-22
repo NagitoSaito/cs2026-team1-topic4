@@ -72,3 +72,50 @@ Prompt summaries:
 AI mistake and correction:
 
 ChatGPT initially generated code that included only countries with positive GDP per capita growth in the reference group. After reviewing the classification criteria, I revised the code to include all countries with valid GDP per capita growth rate data.
+
+## Nagito
+
+### AI Tool
+
+- Claude Code (Anthropic)
+
+### Tasks
+
+I used Claude Code to assist with the following tasks:
+
+- Writing Python code to analyze and visualize the relationship between GDP per capita and life satisfaction.
+- Executing and debugging the code.
+- Refactoring the analysis into reusable Python functions.
+- Integrating Q1, Q2, and Q3 into a single Jupyter Notebook.
+- Creating Git commits.
+
+### Example Prompt
+
+The following is an English reconstruction of the original prompt written in Japanese.
+
+> I would like to investigate the following research question:
+> "Do countries with higher GDP per capita tend to report higher life satisfaction?"
+>
+> Write Python code to analyze the datasets in the `data/` directory according to the following instructions. Use `clean_data.py` to preprocess the data.
+>
+> Since life satisfaction and GDP per capita are reported over different time periods, align their observation periods by calculating the average GDP per capita over the latest three years corresponding to the life satisfaction survey period.
+>
+> Create a table containing each country's life satisfaction score and its three-year average GDP per capita. Divide the countries into four groups based on GDP per capita quartiles and create a box plot to compare the distribution of life satisfaction across these groups.
+>
+> Also, calculate Spearman's rank correlation coefficient to evaluate the strength and direction of the relationship between GDP per capita and life satisfaction.
+>
+> Keep the code simple, concise, and readable. Include brief comments in English.
+>
+> Finally, summarize the main findings and report any potential issues, limitations, and additional observations from the analysis.
+
+### AI Mistake and Correction
+
+Since I did not initially specify the required project structure, Claude Code placed all the analysis code directly in a Jupyter Notebook.
+
+While reviewing the code against the project requirements, I noticed that the implementation did not follow the required structure. The analysis functions needed to be defined in separate Python files and imported into a common notebook.
+
+I corrected this by instructing Claude Code to move the analysis functions into a separate Python file and integrate all three analyses into a single Jupyter Notebook.
+
+### Verification
+
+I reviewed the generated code, the analytical approach, and the interpretation of the results.
