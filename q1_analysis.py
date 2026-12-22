@@ -1,4 +1,4 @@
-"""Q3: What is the relationship between GDP per capita and life satisfaction?
+"""Q1: What is the relationship between GDP per capita and life satisfaction?
 
 Latest-year life satisfaction is compared across four GDP per capita groups.
 Life satisfaction in year T is a 3-year survey average (T-2 to T), so GDP per capita
@@ -14,7 +14,7 @@ LIFE_COL = "Self-reported life satisfaction"
 GROUP_NAMES = ["Q1 (lowest GDP)", "Q2", "Q3", "Q4 (highest GDP)"]
 
 
-def prepare_q3_data(countries, gdp_raw):
+def prepare_q1_data(countries, gdp_raw):
     """Return one row per country (latest-year life satisfaction, 3-year average GDP) and the GDP years."""
     latest_year = int(countries["Year"].max())
     years = [latest_year - 2, latest_year - 1, latest_year]
@@ -50,7 +50,7 @@ def spearman_gdp_life(data):
     return data["gdp_3yr_avg"].corr(data["life_satisfaction"], method="spearman")
 
 
-def plot_boxplot(data, summary, years, output_path="Q3_boxplot.png"):
+def plot_boxplot(data, summary, years, output_path="Q1_boxplot.png"):
     """Box plot of life satisfaction by GDP group; saves a PNG and shows the figure."""
     box_data = [data.loc[data["gdp_group"] == g, "life_satisfaction"] for g in GROUP_NAMES]
     tick_labels = [
